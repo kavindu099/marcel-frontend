@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-sand-50: #fafaf8;
+  --color-sand-100: #f5f3ee;
+  --color-sand-200: #ede9e0;
+  --color-ink: #111110;
+  --color-ink-2: #4a4844;
+  --color-ink-3: #9a9690;
+  --color-rule: #e8e5df;
+  --color-rule-2: #d4d0c8;
+  --color-brand: #2d6a4f;
+  --color-brand-light: #d8f3dc;
+  --color-brand-mid: #74c69d;
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --background: #fafaf8;
+  --foreground: #111110;
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d0c8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9a9690; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #111110;
+  outline-offset: 2px;
+}
+
+/* Smooth page transitions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s var(--ease-smooth) both;
+}
+
+/* Drawer animation */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.35s var(--ease-smooth) both;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.35s var(--ease-smooth) both;
+}
+
+/* Overlay */
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.overlay-fade {
+  animation: fadeInOverlay 0.25s var(--ease-smooth) both;
+}
